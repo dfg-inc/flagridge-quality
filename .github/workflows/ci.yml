@@ -1,4 +1,4 @@
-name: Praxis Quality CI
+name: Flagridge Quality CI
 
 on:
   push:
@@ -56,15 +56,15 @@ jobs:
         run: |
           python3 - <<'PY'
           import hashlib, json, pathlib
-          paths = list(pathlib.Path("dist/claude-plugins").rglob("praxis-quality.zip"))
-          assert paths, "praxis-quality.zip missing"
+          paths = list(pathlib.Path("dist/claude-plugins").rglob("flagridge-quality.zip"))
+          assert paths, "flagridge-quality.zip missing"
           rows = [{"file": str(p), "sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "bytes": p.stat().st_size} for p in paths]
           pathlib.Path("dist/zip-checksums.json").write_text(json.dumps(rows, indent=2) + "\n")
           print(rows)
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: praxis-quality-zip
+          name: flagridge-quality-zip
           path: |
             dist/claude-plugins/
             dist/zip-checksums.json

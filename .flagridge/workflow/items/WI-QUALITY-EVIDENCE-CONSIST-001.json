@@ -1,11 +1,11 @@
 {
-  "contract": "praxis.workflow.state",
+  "contract": "flagridge.workflow.state",
   "version": "1.0.0",
   "workflowId": "WF-WI-QUALITY-EVIDENCE-CONSIST-001",
-  "projectId": "praxis-quality",
+  "projectId": "flagridge-quality",
   "workItem": {
     "id": "WI-QUALITY-EVIDENCE-CONSIST-001",
-    "projectId": "praxis-quality",
+    "projectId": "flagridge-quality",
     "title": "Quality evidence consistency between verify-stories and quality-check",
     "source": "repository",
     "status": "in_progress",
@@ -62,8 +62,8 @@
         }
       ],
       "serviceIds": [
-        "praxis-core-contracts",
-        "praxis-runtime-mcp"
+        "flagridge-core-contracts",
+        "flagridge-runtime-mcp"
       ],
       "assumptionIds": []
     }
@@ -71,7 +71,7 @@
   "services": [],
   "handoffs": [
     {
-      "contract": "praxis.role.handoff",
+      "contract": "flagridge.role.handoff",
       "version": "1.0.0",
       "workflowId": "WF-WI-QUALITY-EVIDENCE-CONSIST-001",
       "workItemId": "WI-QUALITY-EVIDENCE-CONSIST-001",
@@ -79,8 +79,8 @@
       "sourceRole": "ba",
       "targetRole": "architect",
       "serviceIds": [
-        "praxis-core-contracts",
-        "praxis-runtime-mcp"
+        "flagridge-core-contracts",
+        "flagridge-runtime-mcp"
       ],
       "requirementIds": [
         "REQ-QEV-001"
@@ -112,7 +112,7 @@
       "fingerprint": "sha256:35cfa4a05c9b326734297008c6e144efc2598a7b096055c7c96988eb850d85d4"
     },
     {
-      "contract": "praxis.role.handoff",
+      "contract": "flagridge.role.handoff",
       "version": "1.0.0",
       "workflowId": "WF-WI-QUALITY-EVIDENCE-CONSIST-001",
       "workItemId": "WI-QUALITY-EVIDENCE-CONSIST-001",
@@ -120,8 +120,8 @@
       "sourceRole": "architect",
       "targetRole": "developer",
       "serviceIds": [
-        "praxis-core-contracts",
-        "praxis-runtime-mcp"
+        "flagridge-core-contracts",
+        "flagridge-runtime-mcp"
       ],
       "requirementIds": [
         "REQ-QEV-001"
@@ -147,7 +147,7 @@
       "decisionRecords": [],
       "resolved": [],
       "nextActions": [
-        "Implement DEC-QEV-001 in praxis-core",
+        "Implement DEC-QEV-001 in flagridge-core",
         "Unit + MCP-level regression",
         "Revendor runtime"
       ],
@@ -162,7 +162,7 @@
   "decisions": [
     {
       "id": "DEC-QEV-001",
-      "statement": "Add requirementEvidence(state, requirementId) in praxis-core contracts/workflow.ts as the single evidence authority. It reads state.coverage for the requirement from non-superseded stories whose current revision equals the entry's storyRevision (entries without storyRevision are accepted for backward compatibility only while the story is at revision 1). Returns {status:'missing'} or {status:'executed', verdict (rollupStoryVerdict), reasons, provenance}. Unconfirmed linked stories add reason story-unconfirmed:<id>@<rev> and cap the verdict at PASS_WITH_RISKS. CoverageEntrySchema gains optional storyRevision, set by record-verification. record-verification records a requirement-scope verdict per covered requirement. quality-check: heuristic FAIL still wins; otherwise executed evidence decides the verdict; only status=missing produces the 'no independent behavioral evidence' finding; FAIL coverage produces a developer finding; unconfirmed-only risk produces no developer finding.",
+      "statement": "Add requirementEvidence(state, requirementId) in flagridge-core contracts/workflow.ts as the single evidence authority. It reads state.coverage for the requirement from non-superseded stories whose current revision equals the entry's storyRevision (entries without storyRevision are accepted for backward compatibility only while the story is at revision 1). Returns {status:'missing'} or {status:'executed', verdict (rollupStoryVerdict), reasons, provenance}. Unconfirmed linked stories add reason story-unconfirmed:<id>@<rev> and cap the verdict at PASS_WITH_RISKS. CoverageEntrySchema gains optional storyRevision, set by record-verification. record-verification records a requirement-scope verdict per covered requirement. quality-check: heuristic FAIL still wins; otherwise executed evidence decides the verdict; only status=missing produces the 'no independent behavioral evidence' finding; FAIL coverage produces a developer finding; unconfirmed-only risk produces no developer finding.",
       "confirmed": true,
       "revision": 2
     }
@@ -174,12 +174,12 @@
   "implementationUnits": [
     {
       "id": "IMPL-QEV-001",
-      "serviceId": "praxis-core-contracts",
+      "serviceId": "flagridge-core-contracts",
       "requirementIds": [
         "REQ-QEV-001"
       ],
       "path": "packages/contracts/src/workflow.ts",
-      "summary": "praxis-core 32aae64: requirementEvidence() shared by record-verification and quality-check; storyRevision on coverage; requirement verdict recorded by verify-stories; story-unconfirmed/story-not-verified reasons. Tests: contracts/src/quality-evidence.test.ts (7), negative control verified.",
+      "summary": "flagridge-core 32aae64: requirementEvidence() shared by record-verification and quality-check; storyRevision on coverage; requirement verdict recorded by verify-stories; story-unconfirmed/story-not-verified reasons. Tests: contracts/src/quality-evidence.test.ts (7), negative control verified.",
       "contractRef": "DEC-QEV-001",
       "stale": false
     }
@@ -192,7 +192,7 @@
     {
       "revision": 1,
       "stage": "draft",
-      "note": "verify-stories executed checks and stored PASS coverage for REQ-CFG-001 (praxis-core WI-TREAT-UNEXPANDED-CLAUDE--001), yet quality-check reported 'no independent behavioral evidence' and returned the item to Developer. quality-check only applies an import partial-success heuristic and never reads state.coverage; verify-stories records no requirement-scope verdict, so feature-verdict always reports a missing requirement verdict."
+      "note": "verify-stories executed checks and stored PASS coverage for REQ-CFG-001 (flagridge-core WI-TREAT-UNEXPANDED-CLAUDE--001), yet quality-check reported 'no independent behavioral evidence' and returned the item to Developer. quality-check only applies an import partial-success heuristic and never reads state.coverage; verify-stories records no requirement-scope verdict, so feature-verdict always reports a missing requirement verdict."
     },
     {
       "revision": 2,

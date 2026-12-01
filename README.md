@@ -1,23 +1,23 @@
-# praxis-quality
+# flagridge-quality
 
-Independent Praxis Quality **Skills** plugin. Distribution: **`praxis-quality.zip`**.
+Independent Flagridge Quality **Skills** plugin. Distribution: **`flagridge-quality.zip`**.
 
-The Quality **HTTP worker** lives in [`praxis-runtime`](https://github.com/dfg-inc/praxis-runtime), not here.
+The Quality **HTTP worker** lives in [`flagridge-runtime`](https://github.com/dfg-inc/flagridge-runtime), not here.
 
 ## Clone / develop
 
 ```bash
-git clone https://github.com/dfg-inc/praxis-quality.git
-cd praxis-quality
+git clone https://github.com/dfg-inc/flagridge-quality.git
+cd flagridge-quality
 npm ci
 npm run verify
 ```
 
 ## Install
 
-[Releases](https://github.com/dfg-inc/praxis-quality/releases): `praxis-quality.zip` + `release-meta.json`.
+[Releases](https://github.com/dfg-inc/flagridge-quality/releases): `flagridge-quality.zip` + `release-meta.json`.
 
-Core via tracked `vendor/*.tgz`. Worker gates (`accept:quality-*`) live in **praxis-runtime**.
+Core via tracked `vendor/*.tgz`. Worker gates (`accept:quality-*`) live in **flagridge-runtime**.
 
 ## Release
 

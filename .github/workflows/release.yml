@@ -1,4 +1,4 @@
-name: Praxis Quality Release
+name: Flagridge Quality Release
 
 on:
   push:
@@ -29,14 +29,14 @@ jobs:
       - run: npm run accept:claude-plugins
       - name: Write release-meta.json
         env:
-          PRAXIS_RELEASE_ARTIFACT_NAME: praxis-quality.zip
-          PRAXIS_RELEASE_SEARCH_ROOT: dist/claude-plugins
-          PRAXIS_RELEASE_PACKAGE_NAME: praxis-quality
-          PRAXIS_RELEASE_KIND: zip
+          FLAGRIDGE_RELEASE_ARTIFACT_NAME: flagridge-quality.zip
+          FLAGRIDGE_RELEASE_SEARCH_ROOT: dist/claude-plugins
+          FLAGRIDGE_RELEASE_PACKAGE_NAME: flagridge-quality
+          FLAGRIDGE_RELEASE_KIND: zip
         run: node tools/scripts/write-release-meta.mjs
       - uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist/claude-plugins/**/praxis-quality.zip
+            dist/claude-plugins/**/flagridge-quality.zip
             dist/release-meta.json
           generate_release_notes: true

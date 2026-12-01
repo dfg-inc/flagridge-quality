@@ -8,7 +8,7 @@ const skill = readFileSync(join(here, "../../plugins/quality/skills/session-star
 
 describe("Quality session-start skill text", () => {
   it("uses the Runtime tool, which works where local scripts cannot run", () => {
-    expect(skill).toContain("praxis_session_start");
+    expect(skill).toContain("flagridge_session_start");
     expect(skill).toContain('role: "quality"');
   });
 

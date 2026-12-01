@@ -6,7 +6,7 @@ import {
   bootstrapSession,
   formatSessionBootstrap,
   parseSessionBootstrapArgs,
-} from "@praxis/plugin-sdk";
+} from "@flagridge/plugin-sdk";
 
 const pluginRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pluginJson = JSON.parse(
@@ -17,7 +17,7 @@ const boot = bootstrapSession({
   repoRoot,
   role: "qa",
   stage: "quality",
-  pluginName: String(pluginJson.name ?? "praxis-quality"),
+  pluginName: String(pluginJson.name ?? "flagridge-quality"),
   pluginVersion: String(pluginJson.version ?? "0.0.0"),
 });
 process.stdout.write(`${formatSessionBootstrap(boot)}\n`);

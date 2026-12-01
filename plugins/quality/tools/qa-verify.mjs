@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 console.error(
-  "qa-verify.mjs no longer writes Jira. Use `praxis quality review` then `praxis quality apply-preview` / `praxis quality apply`.",
+  "qa-verify.mjs no longer writes Jira. Use `flagridge quality review` then `flagridge quality apply-preview` / `flagridge quality apply`.",
 );
 process.stdout.write(
   `${JSON.stringify({
@@ -8,7 +8,7 @@ process.stdout.write(
     command: "qa-verify",
     code: "INVALID_INPUT",
     errors: [
-      "Deprecated: Quality Review does not mutate Jira. Use praxis quality review / apply-preview / apply.",
+      "Deprecated: Quality Review does not mutate Jira. Use flagridge quality review / apply-preview / apply.",
     ],
   })}\n`,
 );

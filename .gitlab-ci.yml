@@ -1,5 +1,5 @@
-# praxis-quality — GitLab CI (Skills ZIP only)
-# HTTP worker / WBS 6.x quality-service gates live in praxis-runtime.
+# flagridge-quality — GitLab CI (Skills ZIP only)
+# HTTP worker / WBS 6.x quality-service gates live in flagridge-runtime.
 # Tag pipeline (v$package.json.version): pack ZIP → Generic Package Registry → GitLab Release.
 stages:
   - verify
@@ -49,8 +49,8 @@ pack_zip:
     - |
       python3 - <<'PY'
       import hashlib, json, pathlib
-      paths = list(pathlib.Path("dist/claude-plugins").rglob("praxis-quality.zip"))
-      assert paths, "praxis-quality.zip missing"
+      paths = list(pathlib.Path("dist/claude-plugins").rglob("flagridge-quality.zip"))
+      assert paths, "flagridge-quality.zip missing"
       rows = [{"file": str(p), "sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "bytes": p.stat().st_size} for p in paths]
       pathlib.Path("dist/zip-checksums.json").write_text(json.dumps(rows, indent=2) + "\n")
       print(rows)
@@ -60,7 +60,7 @@ pack_zip:
       - dist/claude-plugins/
       - dist/zip-checksums.json
     expire_in: 30 days
-    name: "praxis-quality-zip-$CI_COMMIT_SHORT_SHA"
+    name: "flagridge-quality-zip-$CI_COMMIT_SHORT_SHA"
 
 publish_release:
   stage: release
@@ -70,9 +70,9 @@ publish_release:
   rules:
     - if: $CI_COMMIT_TAG
   variables:
-    PRAXIS_RELEASE_ARTIFACT_NAME: praxis-quality.zip
-    PRAXIS_RELEASE_SEARCH_ROOT: dist/claude-plugins
-    PRAXIS_RELEASE_PACKAGE_NAME: praxis-quality
-    PRAXIS_RELEASE_KIND: zip
+    FLAGRIDGE_RELEASE_ARTIFACT_NAME: flagridge-quality.zip
+    FLAGRIDGE_RELEASE_SEARCH_ROOT: dist/claude-plugins
+    FLAGRIDGE_RELEASE_PACKAGE_NAME: flagridge-quality
+    FLAGRIDGE_RELEASE_KIND: zip
   script:
     - node tools/scripts/publish-gitlab-release.mjs

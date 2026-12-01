@@ -83,7 +83,7 @@ if (rebuild) {
   buildAllPluginArtifacts(join(root, "dist/release-mirror"));
 }
 
-const packBase = mkdtempSync(join(tmpdir(), "praxis-q-gov-pack-"));
+const packBase = mkdtempSync(join(tmpdir(), "flagridge-q-gov-pack-"));
 function packWorkspace(name, src) {
   const dest = join(packBase, name);
   cpSync(src, dest, { recursive: true });
@@ -97,7 +97,7 @@ function packWorkspace(name, src) {
       const deps = pkg[section];
       if (!deps) continue;
       for (const [dep, range] of Object.entries(deps)) {
-        if (typeof range === "string" && range.startsWith("file:") && dep.startsWith("@praxis/")) {
+        if (typeof range === "string" && range.startsWith("file:") && dep.startsWith("@flagridge/")) {
           deps[dep] = ecosystemVersion;
         }
       }
@@ -112,18 +112,18 @@ function packWorkspace(name, src) {
 }
 
 // Skills-only repo: Core packages come from vendor/*.tgz.
-// Quality HTTP worker lives in praxis-runtime (PRAXIS_RUNTIME_ROOT).
+// Quality HTTP worker lives in flagridge-runtime (FLAGRIDGE_RUNTIME_ROOT).
 function vendorTgz(name) {
   const version = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version;
-  const file = join(root, "vendor", `praxis-${name}-${version}.tgz`);
+  const file = join(root, "vendor", `flagridge-${name}-${version}.tgz`);
   if (!existsSync(file)) fail(`missing vendor tgz: ${file}`);
   return file;
 }
 
 function resolveQualityService() {
   const candidates = [
-    process.env.PRAXIS_RUNTIME_ROOT
-      ? join(process.env.PRAXIS_RUNTIME_ROOT, "apps/quality-service")
+    process.env.FLAGRIDGE_RUNTIME_ROOT
+      ? join(process.env.FLAGRIDGE_RUNTIME_ROOT, "apps/quality-service")
       : null,
     join(root, "apps/quality-service"),
   ].filter(Boolean);
@@ -133,7 +133,7 @@ function resolveQualityService() {
 const qualityService = resolveQualityService();
 if (!qualityService) {
   fail(
-    "quality-service not found. Worker governance runs against praxis-runtime — set PRAXIS_RUNTIME_ROOT, or use Skills-only verify (npm run verify) without this script.",
+    "quality-service not found. Worker governance runs against flagridge-runtime — set FLAGRIDGE_RUNTIME_ROOT, or use Skills-only verify (npm run verify) without this script.",
   );
 }
 
@@ -147,18 +147,18 @@ if (existsSync(mirrorDev)) {
   tgzs.push(packWorkspace("developer", mirrorDev));
 }
 
-const consumer = mkdtempSync(join(tmpdir(), "praxis-q-gov-"));
-write(join(consumer, "package.json"), { name: "praxis-q-gov", private: true });
+const consumer = mkdtempSync(join(tmpdir(), "flagridge-q-gov-"));
+write(join(consumer, "package.json"), { name: "flagridge-q-gov", private: true });
 const install = run(`npm install ${tgzs.map((p) => `"${p}"`).join(" ")}`, consumer);
 if (!install.ok) fail(`npm install failed:\n${install.stderr}`);
 
-const qbin = join(consumer, "node_modules/@praxis/quality-service/bin/praxis-quality.mjs");
-if (!existsSync(qbin)) fail("packed praxis-quality missing");
+const qbin = join(consumer, "node_modules/@flagridge/quality-service/bin/flagridge-quality.mjs");
+if (!existsSync(qbin)) fail("packed flagridge-quality missing");
 const db = join(consumer, "quality.sqlite");
 
 function q(args) {
   return run(`node "${qbin}" ${args}`, consumer, {
-    env: { ...process.env, PRAXIS_QUALITY_DB: db },
+    env: { ...process.env, FLAGRIDGE_QUALITY_DB: db },
   });
 }
 
@@ -292,7 +292,7 @@ const handoff = {
   const id = aj.auditId;
   const db2 = join(consumer, "quality.sqlite");
   const reread = run(`node "${qbin}" audit-report --id ${id}`, consumer, {
-    env: { ...process.env, PRAXIS_QUALITY_DB: db2 },
+    env: { ...process.env, FLAGRIDGE_QUALITY_DB: db2 },
   });
   const rj = parseJson(reread.stdout);
   if (!rj?.report || rj.report.auditId !== id) fail(`6.3 D: ${reread.stdout}`);
@@ -425,7 +425,7 @@ const handoff = {
   q(`review-path --path "${prod}" --project p68 --skip-tests`);
   const dup = parseJson(q(`propose-norms --project p68 --knowledge-store "${ks}"`).stdout);
   if (dup.proposals?.length) fail("6.8 C duplicate");
-  const kbin = join(consumer, "node_modules/@praxis/knowledge/bin/praxis-knowledge.mjs");
+  const kbin = join(consumer, "node_modules/@flagridge/knowledge/bin/flagridge-knowledge.mjs");
   const rule = aj.proposals[0].proposedRuleId;
   const rej = run(
     `node "${kbin}" finding reject --store "${ks}" --id "${rule}" --reason "not a company norm"`,
