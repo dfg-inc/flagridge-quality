@@ -1,7 +1,7 @@
 {
   "name": "flagridge-quality",
   "private": true,
-  "version": "0.1.0-alpha.49.3",
+  "version": "0.1.0-alpha.50",
   "description": "Flagridge Quality Skills plugin and flagridge-quality.zip (HTTP worker stays in Runtime)",
   "workspaces": [
     "plugins/*",
@@ -11,8 +11,8 @@
     "build": "npm run build --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "plugins:validate": "node tools/scripts/validate-plugins.mjs",
-    "pack:zip": "node tools/scripts/pack-claude-plugins.mjs --version 0.1.0-alpha.49.3",
-    "pack:full-zip": "node tools/scripts/pack-claude-plugins.mjs --version 0.1.0-alpha.49.3 --full flagridge-quality --out dist/claude-plugins-full/flagridge-quality.zip",
+    "pack:zip": "node tools/scripts/pack-claude-plugins.mjs --version 0.1.0-alpha.50",
+    "pack:full-zip": "node tools/scripts/pack-claude-plugins.mjs --version 0.1.0-alpha.50 --full flagridge-quality --out dist/claude-plugins-full/flagridge-quality.zip",
     "check:skill-cli": "node tools/scripts/check-skill-cli.mjs",
     "check:boundaries": "node tools/scripts/check-boundaries.mjs",
     "accept:claude-plugins": "node tools/scripts/claude-plugins-acceptance.mjs",
@@ -27,11 +27,11 @@
   },
   "license": "Apache-2.0",
   "dependencies": {
-    "@flagridge/plugin-sdk": "file:vendor/flagridge-plugin-sdk-0.1.0-alpha.49.3.tgz",
-    "@flagridge/knowledge": "file:vendor/flagridge-knowledge-0.1.0-alpha.49.3.tgz",
-    "@flagridge/project-config": "file:vendor/flagridge-project-config-0.1.0-alpha.49.3.tgz",
-    "@flagridge/jira": "file:vendor/flagridge-jira-0.1.0-alpha.49.3.tgz",
-    "@flagridge/contracts": "file:vendor/flagridge-contracts-0.1.0-alpha.49.3.tgz"
+    "@flagridge/plugin-sdk": "file:vendor/flagridge-plugin-sdk-0.1.0-alpha.50.tgz",
+    "@flagridge/knowledge": "file:vendor/flagridge-knowledge-0.1.0-alpha.50.tgz",
+    "@flagridge/project-config": "file:vendor/flagridge-project-config-0.1.0-alpha.50.tgz",
+    "@flagridge/jira": "file:vendor/flagridge-jira-0.1.0-alpha.50.tgz",
+    "@flagridge/contracts": "file:vendor/flagridge-contracts-0.1.0-alpha.50.tgz"
   },
   "repository": {
     "type": "git",
