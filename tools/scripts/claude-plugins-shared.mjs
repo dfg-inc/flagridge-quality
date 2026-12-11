@@ -6,7 +6,7 @@ export const PLUGINS = [
     title: "Flagridge Quality",
     src: "plugins/quality",
     role: "quality",
-    requiredSkills: ["review-work-package", "resume-qa", "quality-status", "local-workflow"],
+    requiredSkills: ["review-work-package", "resume-qa", "resume-work", "quality-status", "local-workflow"],
     helpCommands: [["quality", "--help"]],
   },
 ];
